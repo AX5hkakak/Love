@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إلى مراتي ونور عيني 💗</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-1: #fff5f8;
+      --bg-2: #ffe3ec;
+      --bg-3: #ffd0e0;
+      --rose-deep: #c93b6b;
+      --rose-mid: #e6648e;
+      --rose-soft: #f6b4c8;
+      --ink: #4a1c2e;
+      --ink-muted: #8a4b63;
+      --glass: rgba(255, 250, 252, 0.78);
+      --glass-border: rgba(255, 255, 255, 0.9);
+      --shadow: 0 20px 60px rgba(185, 58, 105, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      background: radial-gradient(circle at top, var(--bg-1), var(--bg-2) 55%, var(--bg-3));
+      color: var(--ink);
+      font-family: 'Cairo', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Ambient floating petals */
+    .ambient-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .petal {
+      position: absolute;
+      top: -40px;
+      border-radius: 100% 0 100% 0;
+      background: linear-gradient(135deg, rgba(255, 182, 206, 0.85), rgba(232, 92, 140, 0.45));
+      animation: fallPetal linear infinite;
+      filter: blur(0.2px);
+    }
+
+    @keyframes fallPetal {
+      0% {
+        transform: translate3d(0, -30px, 0) rotate(0deg);
+        opacity: 0;
+      }
+      12% { opacity: 0.85; }
+      88% { opacity: 0.8; }
+      100% {
+        transform: translate3d(var(--drift, 70px), 108vh, 0) rotate(540deg);
+        opacity: 0;
+      }
+    }
+
+    /* Lock Screen */
+    #lock-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.7), transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(244, 143, 177, 0.35), transparent 50%),
+        linear-gradient(160deg, #fff0f5, #ffd6e5);
+      transition: opacity 0.85s ease, transform 0.85s ease, visibility 0.85s ease;
+    }
+
+    #lock-screen.unlocked {
+      opacity: 0;
+      transform: scale(1.06);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .lock-card {
+      width: 100%;
+      max-width: 420px;
+      padding: 40px 32px;
+      border-radius: 32px;
+      background: var(--glass);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1.5px solid var(--glass-border);
+      box-shadow: var(--shadow);
+      text-align: center;
+      position: relative;
+    }
+
+    .lock-heart {
+      width: 74px;
+      height: 74px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #ff7aa2, #d43f70);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 32px;
+      box-shadow: 0 12px 28px rgba(212, 63, 112, 0.32);
+      animation: pulseHeart 2.2s ease-in-out infinite;
+    }
+
+    @keyframes pulseHeart {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+
+    .lock-card h1 {
+      font-family: 'Amiri', serif;
+      font-size: 30px;
+      color: var(--rose-deep);
+      margin-bottom: 6px;
+    }
+
+    .lock-card p {
+      font-size: 14px;
+      color: var(--ink-muted);
+      margin-bottom: 24px;
+    }
+
+    .input-wrap {
+      position: relative;
+      margin-bottom: 14px;
+    }
+
+    .lock-input {
+      width: 100%;
+      padding: 15px 18px;
+      border-radius: 18px;
+      border: 1.5px solid rgba(212, 63, 112, 0.25);
+      background: rgba(255, 255, 255, 0.92);
+      font-family: 'Cairo', sans-serif;
+      font-size: 16px;
+      text-align: center;
+      letter-spacing: 2px;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+
+    .lock-input:focus {
+      border-color: var(--rose-mid);
+      box-shadow: 0 0 0 4px rgba(230, 100, 142, 0.16);
+    }
+
+    .unlock-btn {
+      width: 100%;
+      padding: 14px 20px;
+      border: none;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #e85b8a, #be2e60);
+      color: #fff;
+      font-family: 'Cairo', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 12px 24px rgba(190, 46, 96, 0.28);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .unlock-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 30px rgba(190, 46, 96, 0.35);
+    }
+
+    .lock-error {
+      min-height: 22px;
+      margin-top: 12px;
+      font-size: 13px;
+      color: #b81d4c;
+      font-weight: 600;
+    }
+
+    .shake {
+      animation: shakeX 0.42s ease;
+    }
+
+    @keyframes shakeX {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+
+    /* Bouquet Entrance Overlay */
+    #bouquet-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at center, #fff7fa 0%, #ffdbe8 65%, #ffc4da 100%);
+      transition: opacity 0.9s ease, visibility 0.9s ease;
+    }
+
+    #bouquet-stage.active {
+      display: flex;
+    }
+
+    #bouquet-stage.fade-out {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    #bouquet-canvas {
+      width: min(520px, 94vw);
+      height: min(520px, 72vh);
+      display: block;
+    }
+
+    .bouquet-caption {
+      font-family: 'Amiri', serif;
+      font-size: clamp(22px, 4vw, 32px);
+      color: var(--rose-deep);
+      text-align: center;
+      margin-top: 6px;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+
+    .bouquet-caption.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .skip-btn {
+      margin-top: 14px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(201, 59, 107, 0.3);
+      background: rgba(255, 255, 255, 0.75);
+      color: var(--rose-deep);
+      font-family: 'Cairo', sans-serif;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    /* Main Content */
+    #main-app {
+      position: relative;
+      z-index: 5;
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 36px 20px 90px;
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 1s ease, transform 1s ease;
+    }
+
+    #main-app.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Top Audio Bar */
+    .music-bar {
+      position: sticky;
+      top: 14px;
+      z-index: 25;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 18px;
+      margin-bottom: 28px;
+      border-radius: 999px;
+      background: var(--glass);
+      backdrop-filter: blur(16px);
+      border: 1.5px solid var(--glass-border);
+      box-shadow: 0 10px 30px rgba(185, 58, 105, 0.12);
+    }
+
+    .music-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--rose-deep);
+    }
+
+    .music-btn {
+      padding: 8px 16px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ea6391, #c43466);
+      color: #fff;
+      font-family: 'Cairo', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Hero Letter Section */
+    .letter-card {
+      position: relative;
+      padding: clamp(28px, 5vw, 56px);
+      border-radius: 36px;
+      background: var(--glass);
+      backdrop-filter: blur(18px);
+      border: 1.5px solid var(--glass-border);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      margin-bottom: 44px;
+    }
+
+    .corner-rose {
+      position: absolute;
+      font-size: clamp(32px, 5vw, 52px);
+      opacity: 0.9;
+      pointer-events: none;
+      user-select: none;
+      filter: drop-shadow(0 6px 12px rgba(201, 59, 107, 0.2));
+    }
+    .corner-rose.tl { top: 14px; right: 16px; transform: rotate(-12deg); }
+    .corner-rose.tr { top: 14px; left: 16px; transform: rotate(12deg); }
+    .corner-rose.bl { bottom: 14px; right: 16px; transform: rotate(14deg); }
+    .corner-rose.br { bottom: 14px; left: 16px; transform: rotate(-14deg); }
+
+    .letter-header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .letter-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(230, 100, 142, 0.14);
+      color: var(--rose-deep);
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .letter-header h2 {
+      font-family: 'Amiri', serif;
+      font-size: clamp(30px, 5vw, 44px);
+      color: var(--rose-deep);
+    }
+
+    .typewriter-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .rose-line {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 18px 20px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(230, 100, 142, 0.2);
+      box-shadow: 0 8px 24px rgba(196, 52, 102, 0.06);
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .rose-line.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .rose-ornament {
+      flex-shrink: 0;
+      font-size: 24px;
+      line-height: 1.5;
+    }
+
+    .line-text {
+      font-family: 'Amiri', serif;
+      font-size: clamp(21px, 3vw, 27px);
+      line-height: 1.85;
+      color: var(--ink);
+      width: 100%;
+    }
+
+    .line-text.highlight-date {
+      color: var(--rose-deep);
+      font-weight: 700;
+    }
+
+    .line-text.english-line {
+      direction: ltr;
+      text-align: center;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      color: #b52b5d;
+      font-size: clamp(18px, 2.6vw, 23px);
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1.15em;
+      background: var(--rose-deep);
+      margin-right: 4px;
+      vertical-align: middle;
+      animation: blink 0.8s infinite;
+    }
+
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    /* Gallery Section */
+    .gallery-section {
+      padding: 36px 24px;
+      border-radius: 36px;
+      background: var(--glass);
+      backdrop-filter: blur(18px);
+      border: 1.5px solid var(--glass-border);
+      box-shadow: var(--shadow);
+    }
+
+    .gallery-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+
+    .gallery-top h3 {
+      font-family: 'Amiri', serif;
+      font-size: clamp(28px, 4vw, 36px);
+      color: var(--rose-deep);
+    }
+
+    .upload-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: #fff;
+      color: var(--rose-deep);
+      border: 1.5px solid rgba(201, 59, 107, 0.3);
+      font-family: 'Cairo', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 20px;
+    }
+
+    .polaroid {
+      background: #fff;
+      padding: 10px 10px 18px;
+      border-radius: 18px;
+      box-shadow: 0 12px 26px rgba(176, 51, 98, 0.14);
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+    }
+
+    .polaroid:nth-child(odd) { transform: rotate(-1.6deg); }
+    .polaroid:nth-child(even) { transform: rotate(1.6deg); }
+
+    .polaroid:hover {
+      transform: translateY(-6px) rotate(0deg) scale(1.02);
+      box-shadow: 0 20px 36px rgba(176, 51, 98, 0.24);
+    }
+
+    .polaroid img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: 12px;
+      display: block;
+      background: #ffe6ef;
+    }
+
+    .polaroid-caption {
+      margin-top: 10px;
+      text-align: center;
+      font-family: 'Amiri', serif;
+      font-size: 17px;
+      color: var(--rose-deep);
+    }
+
+    /* Lightbox */
+    #lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(36, 9, 21, 0.78);
+      backdrop-filter: blur(8px);
+    }
+
+    #lightbox.open { display: flex; }
+
+    .lightbox-box {
+      max-width: 560px;
+      width: 100%;
+      background: #fff;
+      padding: 16px;
+      border-radius: 24px;
+      text-align: center;
+      position: relative;
+    }
+
+    .lightbox-box img {
+      width: 100%;
+      max-height: 70vh;
+      object-fit: contain;
+      border-radius: 16px;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: none;
+      background: var(--rose-deep);
+      color: #fff;
+      font-size: 18px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <!-- Falling petals -->
+  <div class="ambient-layer" id="petals-layer"></div>
+
+  <!-- Password Lock Screen -->
+  <section id="lock-screen" aria-label="شاشة القفل">
+    <div class="lock-card" id="lock-card">
+      <div class="lock-heart">💗</div>
+      <h1>عالم مراتي</h1>
+      <p>اكتبي الباسورد عشان تفتحي الهدية والوردة بتاعتك</p>
+      <form id="lock-form">
+        <div class="input-wrap">
+          <input
+            type="password"
+            id="password-input"
+            class="lock-input"
+            placeholder="اكتبي الباسورد هنا..."
+            autocomplete="off"
+            required
+          />
+        </div>
+        <button type="submit" class="unlock-btn">افتحي قلبي 🌹</button>
+        <div class="lock-error" id="lock-error"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Bouquet Entrance Animation -->
+  <section id="bouquet-stage" aria-label="دخلة الورد">
+    <canvas id="bouquet-canvas" width="900" height="900"></canvas>
+    <div class="bouquet-caption" id="bouquet-caption">أحلى وردة لأحلى مراتي ونور عيني 🌹🦋</div>
+    <button type="button" class="skip-btn" id="skip-bouquet">تخطي إلى الرسالة</button>
+  </section>
+
+  <!-- Main Romantic Page -->
+  <main id="main-app">
+    <div class="music-bar">
+      <div class="music-title">
+        <span>🎶</span>
+        <span>موسيقى هادئة ليكي يا مراتي</span>
+      </div>
+      <button type="button" class="music-btn" id="music-toggle">إيقاف الموسيقى</button>
+    </div>
+
+    <article class="letter-card">
+      <span class="corner-rose tl">🌹</span>
+      <span class="corner-rose tr">🌸</span>
+      <span class="corner-rose bl">🌷</span>
+      <span class="corner-rose br">🌹</span>
+
+      <div class="letter-header">
+        <div class="letter-badge">🌹 رسالة مكتوبة بالورد 🌹</div>
+        <h2>إلى كتكوتي ونور عيني</h2>
+      </div>
+
+      <div class="typewriter-lines" id="typewriter-lines"></div>
+    </article>
+
+    <section class="gallery-section">
+      <div class="gallery-top">
+        <h3>١٠ صور رومانسية لينا 💞</h3>
+        <label class="upload-btn">
+          <span>🖼️ استبدال الصور بصوركم</span>
+          <input type="file" id="photo-upload" accept="image/*" multiple hidden />
+        </label>
+      </div>
+      <div class="gallery-grid" id="gallery-grid"></div>
+    </section>
+  </main>
+
+  <!-- Lightbox -->
+  <div id="lightbox" role="dialog" aria-modal="true">
+    <div class="lightbox-box">
+      <button type="button" class="lightbox-close" id="lightbox-close">✕</button>
+      <img id="lightbox-img" src="" alt="صورة مكبرة" />
+      <p id="lightbox-caption" class="polaroid-caption"></p>
+    </div>
+  </div>
+
+  <script>
+    const SECRET_PASSWORD = "love";
+
+    const LETTER_LINES = [
+      {
+        rose: "🌹",
+        text: "بحبك اوي ي مراتي والله ربنا يخلكي ليا طول عمري و ابقي في حضنك كده و بعشقك و سنين العمر كلها مع بعض ي نور عيني",
+        cls: ""
+      },
+      {
+        rose: "🌸",
+        text: "و اتجوزك ان شاااء الله و احارب علشانك اي حاجه في الدنيا كلهاا لانك تستاهلي اي حاجه",
+        cls: ""
+      },
+      {
+        rose: "🌷",
+        text: "و احب اقولك اني بعشقك و بموت فيكي و ان يومي كله ماشي عليكي حقيقي يعني انتي كتكوتي نور عيني مراتي الي مليش غيرها احن و اجدعع و احلي حد في الدنيا كلها",
+        cls: ""
+      },
+      {
+        rose: "🌹",
+        text: "و في 1/1/2027 احب اقولك ي حياااتي",
+        cls: "highlight-date"
+      },
+      {
+        rose: "💗",
+        text: "Stay with me for ever my queen ✋🏻💗",
+        cls: "english-line"
+      },
+      {
+        rose: "🌺",
+        text: "يااارب اتجوزك ياااارب ي نور عينيي",
+        cls: "highlight-date"
+      }
+    ];
+
+    // Generate 10 romantic SVG data-URI polaroid photos (replaceable via upload)
+    const PHOTO_TITLES = [
+      "أول نبضة قلب 💗",
+      "ضحكتك دنيتي 🌸",
+      "في حضنك أمان 🌹",
+      "سنين العمر سوا ✨",
+      "كتكوتي الحلوة 🐣",
+      "نور عيني 🌷",
+      "أحلى وعد 💍",
+      "1/1/2027 معاكِ 🎉",
+      "ملكتي للأبد 👑",
+      "بحبك يا مراتي 💞"
+    ];
+
+    const PALETTES = [
+      ["#ff9ebb", "#ffd6e5"],
+      ["#f78fb3", "#ffe5ee"],
+      ["#e879a0", "#fff0f5"],
+      ["#ff85a1", "#fce4ec"],
+      ["#f06292", "#ffdce8"],
+      ["#f48fb1", "#fff5f8"],
+      ["#ec407a", "#ffd1e3"],
+      ["#ff758f", "#ffe8ef"],
+      ["#d85a8a", "#ffe0ec"],
+      ["#e6648e", "#fff2f6"]
+    ];
+
+    function makeRomanticSvg(index) {
+      const [c1, c2] = PALETTES[index % PALETTES.length];
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="600" height="750" viewBox="0 0 600 750">
+          <defs>
+            <linearGradient id="g${index}" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${c1}"/>
+              <stop offset="100%" stop-color="${c2}"/>
+            </linearGradient>
+          </defs>
+          <rect width="600" height="750" fill="url(#g${index})"/>
+          <circle cx="300" cy="340" r="185" fill="rgba(255,255,255,0.28)"/>
+          <path d="M300 475 C170 385 135 280 205 215 C248 175 288 205 300 245 C312 205 352 175 395 215 C465 280 430 385 300 475 Z" fill="#ffffff" fill-opacity="0.9"/>
+          <text x="300" y="345" text-anchor="middle" font-size="88">🌹</text>
+          <text x="300" y="575" text-anchor="middle" font-family="Cairo, sans-serif" font-size="38" font-weight="700" fill="#7a1c42">MY QUEEN</text>
+        </svg>`;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    // Ambient falling petals
+    const petalsLayer = document.getElementById("petals-layer");
+    for (let i = 0; i < 24; i++) {
+      const p = document.createElement("div");
+      p.className = "petal";
+      const size = 10 + Math.random() * 14;
+      p.style.width = `${size}px`;
+      p.style.height = `${size * 0.72}px`;
+      p.style.left = `${Math.random() * 100}%`;
+      p.style.setProperty("--drift", `${(Math.random() - 0.5) * 180}px`);
+      p.style.animationDuration = `${7 + Math.random() * 9}s`;
+      p.style.animationDelay = `${-Math.random() * 12}s`;
+      petalsLayer.appendChild(p);
+    }
+
+    // Calm Web Audio music box
+    class MusicBox {
+      constructor() {
+        this.ctx = null;
+        this.timer = null;
+        this.playing = false;
+        this.step = 0;
+        // Gentle romantic melody frequencies (C5, E5, G5, A5, G5, E5, D5, ...)
+        this.notes = [
+          523.25, 659.25, 783.99, 880.00, 783.99, 659.25, 587.33, 659.25,
+          493.88, 587.33, 783.99, 659.25, 587.33, 523.25, 440.00, 523.25
+        ];
+      }
+
+      start() {
+        if (this.playing) return;
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!this.ctx) this.ctx = new AudioCtx();
+        if (this.ctx.state === "suspended") this.ctx.resume();
+        this.playing = true;
+        this.playNext();
+        this.timer = setInterval(() => this.playNext(), 620);
+      }
+
+      playNext() {
+        if (!this.ctx || !this.playing) return;
+        const freq = this.notes[this.step % this.notes.length];
+        this.step++;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.045, now + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.15);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 1.2);
+      }
+
+      toggle() {
+        if (this.playing) {
+          this.playing = false;
+          clearInterval(this.timer);
+          return false;
+        } else {
+          this.start();
+          return true;
+        }
+      }
+    }
+
+    const musicBox = new MusicBox();
+
+    // Bouquet Canvas Entrance Animation
+    function runBouquetEntrance(onDone) {
+      const stage = document.getElementById("bouquet-stage");
+      const canvas = document.getElementById("bouquet-canvas");
+      const ctx = canvas.getContext("2d");
+      const caption = document.getElementById("bouquet-caption");
+      stage.classList.add("active");
+
+      const particles = [];
+      const roseColors = ["#ff4d88", "#ff75a0", "#e63973", "#ff9ebb", "#c9184a", "#ffb3c6"];
+
+      // Bouquet rose clusters
+      const roses = [
+        { x: 450, y: 310, r: 82 },
+        { x: 350, y: 365, r: 72 },
+        { x: 550, y: 365, r: 72 },
+        { x: 400, y: 255, r: 64 },
+        { x: 500, y: 255, r: 64 },
+        { x: 450, y: 425, r: 68 },
+        { x: 310, y: 450, r: 58 },
+        { x: 590, y: 450, r: 58 }
+      ];
+
+      roses.forEach((rose, idx) => {
+        const count = 42;
+        for (let i = 0; i < count; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const dist = Math.sqrt(Math.random()) * rose.r;
+          const tx = rose.x + Math.cos(angle) * dist;
+          const ty = rose.y + Math.sin(angle) * dist * 0.85;
+          particles.push({
+            x: 450 + (Math.random() - 0.5) * 600,
+            y: 960 + Math.random() * 140,
+            tx,
+            ty,
+            size: 5 + Math.random() * 6,
+            color: roseColors[(idx + i) % roseColors.length],
+            delay: idx * 90 + Math.random() * 240,
+            rot: Math.random() * Math.PI * 2
+          });
+        }
+      });
+
+      // Stems & wrap
+      for (let i = 0; i < 65; i++) {
+        const t = i / 65;
+        particles.push({
+          x: 450 + (Math.random() - 0.5) * 500,
+          y: 980,
+          tx: 450 + (t - 0.5) * 90,
+          ty: 500 + t * 290,
+          size: 5,
+          color: i % 2 === 0 ? "#4a9d6b" : "#74c69d",
+          delay: 320 + i * 10,
+          rot: 0
+        });
+      }
+
+      const startTime = performance.now();
+      let finished = false;
+      let rafId = null;
+
+      function drawButterfly(t) {
+        const bx = 450 + Math.cos(t * 0.0022) * 165;
+        const by = 225 + Math.sin(t * 0.0044) * 42;
+        const flap = Math.abs(Math.sin(t * 0.012)) * 0.85 + 0.25;
+
+        ctx.save();
+        ctx.translate(bx, by);
+        ctx.fillStyle = "#5cc8ff";
+        ctx.beginPath();
+        ctx.ellipse(-18 * flap, -8, 22 * flap, 14, -0.4, 0, Math.PI * 2);
+        ctx.ellipse(18 * flap, -8, 22 * flap, 14, 0.4, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#0096c7";
+        ctx.beginPath();
+        ctx.ellipse(-14 * flap, 10, 14 * flap, 10, 0.4, 0, Math.PI * 2);
+        ctx.ellipse(14 * flap, 10, 14 * flap, 10, -0.4, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function frame(now) {
+        const elapsed = now - startTime;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        // Soft glow
+        const grad = ctx.createRadialGradient(450, 380, 40, 450, 380, 340);
+        grad.addColorStop(0, "rgba(255, 255, 255, 0.85)");
+        grad.addColorStop(1, "rgba(255, 182, 206, 0)");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        for (const p of particles) {
+          const localT = Math.max(0, Math.min(1, (elapsed - p.delay) / 950));
+          const ease = 1 - Math.pow(1 - localT, 3);
+          const cx = p.x + (p.tx - p.x) * ease;
+          const cy = p.y + (p.ty - p.y) * ease;
+
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate(p.rot + ease * 1.4);
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, p.size, p.size * 0.65, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        if (elapsed > 1100) {
+          drawButterfly(elapsed);
+          caption.classList.add("show");
+        }
+
+        if (elapsed < 4400 && !finished) {
+          rafId = requestAnimationFrame(frame);
+        } else if (!finished) {
+          finish();
+        }
+      }
+
+      function finish() {
+        if (finished) return;
+        finished = true;
+        cancelAnimationFrame(rafId);
+        stage.classList.add("fade-out");
+        setTimeout(() => {
+          stage.classList.remove("active");
+          onDone();
+        }, 850);
+      }
+
+      document.getElementById("skip-bouquet").addEventListener("click", finish, { once: true });
+      rafId = requestAnimationFrame(frame);
+    }
+
+    // Sequential Typewriter for Rose Lines
+    async function runTypewriterLines() {
+      const container = document.getElementById("typewriter-lines");
+      container.innerHTML = "";
+
+      for (const item of LETTER_LINES) {
+        const row = document.createElement("div");
+        row.className = "rose-line";
+        const rose = document.createElement("span");
+        rose.className = "rose-ornament";
+        rose.textContent = item.rose;
+        const textEl = document.createElement("div");
+        textEl.className = `line-text ${item.cls}`;
+        const cursor = document.createElement("span");
+        cursor.className = "cursor";
+
+        row.appendChild(rose);
+        row.appendChild(textEl);
+        container.appendChild(row);
+
+        requestAnimationFrame(() => row.classList.add("visible"));
+
+        for (let i = 0; i < item.text.length; i++) {
+          textEl.textContent = item.text.slice(0, i + 1);
+          textEl.appendChild(cursor);
+          await new Promise((r) => setTimeout(r, 28));
+        }
+        cursor.remove();
+        await new Promise((r) => setTimeout(r, 380));
+      }
+    }
+
+    // Render 10 Polaroid Photos
+    const galleryGrid = document.getElementById("gallery-grid");
+    const photoSources = PHOTO_TITLES.map((_, i) => makeRomanticSvg(i));
+
+    function renderGallery() {
+      galleryGrid.innerHTML = "";
+      photoSources.forEach((src, i) => {
+        const card = document.createElement("div");
+        card.className = "polaroid";
+        card.innerHTML = `
+          <img src="${src}" alt="${PHOTO_TITLES[i]}" />
+          <div class="polaroid-caption">${PHOTO_TITLES[i]}</div>
+        `;
+        card.addEventListener("click", () => {
+          document.getElementById("lightbox-img").src = src;
+          document.getElementById("lightbox-caption").textContent = PHOTO_TITLES[i];
+          document.getElementById("lightbox").classList.add("open");
+        });
+        galleryGrid.appendChild(card);
+      });
+    }
+
+    renderGallery();
+
+    // Custom photo upload replacement
+    document.getElementById("photo-upload").addEventListener("change", (e) => {
+      const files = Array.from(e.target.files || []).slice(0, 10);
+      files.forEach((file, idx) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          photoSources[idx] = ev.target.result;
+          renderGallery();
+        };
+        reader.readAsDataURL(file);
+      });
+    });
+
+    // Lightbox close
+    document.getElementById("lightbox-close").addEventListener("click", () => {
+      document.getElementById("lightbox").classList.remove("open");
+    });
+    document.getElementById("lightbox").addEventListener("click", (e) => {
+      if (e.target.id === "lightbox") e.currentTarget.classList.remove("open");
+    });
+
+    // Music toggle
+    const musicBtn = document.getElementById("music-toggle");
+    musicBtn.addEventListener("click", () => {
+      const isPlaying = musicBox.toggle();
+      musicBtn.textContent = isPlaying ? "إيقاف الموسيقى" : "تشغيل الموسيقى";
+    });
+
+    // Lock form submit
+    document.getElementById("lock-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const input = document.getElementById("password-input");
+      const error = document.getElementById("lock-error");
+      const card = document.getElementById("lock-card");
+
+      if (input.value.trim().toLowerCase() === SECRET_PASSWORD) {
+        error.textContent = "";
+        musicBox.start();
+        document.getElementById("lock-screen").classList.add("unlocked");
+
+        runBouquetEntrance(() => {
+          const mainApp = document.getElementById("main-app");
+          mainApp.classList.add("visible");
+          runTypewriterLines();
+        });
+      } else {
+        error.textContent = "الباسورد غلط يا قلبي، جربي تاني 💗";
+        card.classList.remove("shake");
+        void card.offsetWidth;
+        card.classList.add("shake");
+        input.select();
+      }
+    });
+  </script>
+</body>
+</html>
